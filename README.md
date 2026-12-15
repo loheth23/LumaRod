@@ -2,11 +2,20 @@
 
 ### AI-Powered Night-Time Road Visibility, Flood Monitoring & Geospatial Vulnerability Intelligence Platform
 
-\<p align="center">   \<strong>Making roads more visible. Making journeys more informed. Making communities safer.\</strong> \</p>
+# 🌙 LumaRoad Intelligence
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Project-Road%20Safety-1F6FEB?style=for-the-badge](https://img.shields.io/badge/Project-Road%20Safety-1F6FEB?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Domain-AI%20%7C%20Computer%20Vision-0A7B65?style=for-the-badge](https://img.shields.io/badge/Domain-AI%20%7C%20Computer%20Vision-0A7B65?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Platform-Web%20Application-555555?style=for-the-badge](https://img.shields.io/badge/Platform-Web%20Application-555555?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Status-Under%20Development-orange?style=for-the-badge](https://img.shields.io/badge/Status-Under%20Development-orange?style=for-the-badge)" /> \</p>
+### AI-Powered Night-Time Road Visibility, Flood Monitoring & Geospatial Vulnerability Intelligence Platform
+
+![Road Safety](https://img.shields.io/badge/Project-Road%20Safety-1F6FEB?style=for-the-badge)
+![AI](https://img.shields.io/badge/Domain-AI%20%7C%20Computer%20Vision-0A7B65?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Platform-Web%20Application-555555?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Under%20Development-orange?style=for-the-badge)
+
+**Making roads more visible. Making journeys more informed. Making communities safer.**
 
 ---
+
+## 📌 Overview
 
 ## 📌 Overview
 
