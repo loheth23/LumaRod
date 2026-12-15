@@ -64,3 +64,7 @@ test-results/
 
 # TypeScript
 *.tsbuildinfo
+
+# Taste skill local history
+.taste-skill/
+taste-skill/
