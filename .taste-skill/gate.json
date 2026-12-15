@@ -1,0 +1,295 @@
+{
+ "start": "2026-12-15T17:13:48.841Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-15T17:52:51.756Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 1,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T17:55:30.161Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 1,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T17:58:12.842Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 1,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "dist/index.html",
+  "dir": "E:\\project\\iit hackathon\\lumarod",
+  "kind": "software",
+  "start": "2026-12-15T17:13:48.841Z",
+  "by": "start.mjs",
+  "url": null,
+  "root": "dist",
+  "category": "road corridor intelligence platform",
+  "primary": "Open live console"
+ },
+ "manual": true,
+ "roundKey": "7c718fa78428d953:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "7c718fa78428d953",
+ "page": "dist/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "scroll-reveal",
+    "where": "section#architecture > div.wrap > div.panel.fill > div.dg \"Cameras Radars Weather Luminaires LumaRo\"",
+    "msg": "starts \"border-bottom-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on div.dg-node.dg-node--pill:nth-of-type(6)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "section#architecture > div.wrap > div.panel.fill > div.dg \"Cameras Radars Weather Luminaires LumaRo\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "flush",
+    "where": "section#telemetry > div.mo-io__stage > div.mo-io__cover",
+    "msg": "its first line sits 17px under the top edge of section#telemetry, where the ground changes",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#telemetry \"Corridor console triage. Switch corridor\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on button.tab:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-styles",
+    "where": "div.span-5.split-col > div.lr-tel-controls > div.tabs.m-has-ind > button.tab:nth-of-type(1) \"NH-48\"",
+    "msg": "the selected tab \"NH-48\" is drawn as a filled soft in #0d060b (its sliding indicator), a fill none of the page's buttons use (#ff488b): it reads as one more button style (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "draw the selected tab as a line under its word, or in the primary button's fill",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#architecture / section#telemetry",
+    "msg": "91px between these sections, -51% against the median 184px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(1) \"Corridor twinLive speed and node health\"",
+    "msg": "\"Corridor twinLive speed and node health\" goes to /app/corridor, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(2) \"Hazard visionPotholes, debris, and water\"",
+    "msg": "\"Hazard visionPotholes, debris, and water\" goes to /app/hazards, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(1) \"Lighting gridAdaptive dimming by traffic\"",
+    "msg": "\"Lighting gridAdaptive dimming by traffic\" goes to /app/lighting, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(2) \"Signal flowDynamic green-split offsets\"",
+    "msg": "\"Signal flowDynamic green-split offsets\" goes to /app/signals, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(3) > a:nth-of-type(1) \"Dispatch opsCrew routing and SLA trackin\"",
+    "msg": "\"Dispatch opsCrew routing and SLA trackin\" goes to /app/dispatch, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(3) > a:nth-of-type(2) \"Audit reportsSafety and energy logs\"",
+    "msg": "\"Audit reportsSafety and energy logs\" goes to /app/reports, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Open live console\"",
+    "msg": "\"Open live console\" goes to /app, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div#root > header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo \"LumaRoad\"",
+    "msg": "\"LumaRoad\" opens a section headed \"Road corridor control in real time\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.lr-frag.lr-frag--dark > div.lr-frag__list > div.lr-frag__item:nth-of-type(1) > span \"Junction delay (Junction J-14 Eastbound)\"",
+    "msg": "4 lines of div.panel.panel--inset fade out under its edge (\"Junction delay (Juncti\", \"23 s (Adaptive)\", \"Mean corridor speed\"): drawn at a fraction of #ffffff on #0d060b, half-erased (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "div#root > header.nav.nav--centre",
+    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"open live console\"",
+    "msg": "\"open live console\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "flush",
+    "where": "div.wrap > div.grid.grid--top > div.span-7 > div.panel.panel--inset \"Expressway Corridor — Sector 14 NH-48 S1\"",
+    "msg": "its last line sits 14px above the lower edge of section#telemetry, where the ground changes to section#deployment",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#deployment \"Deployment architecture and specificatio\"",
+    "msg": "pictures, effects and mocks cover 24% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#telemetry / section#deployment",
+    "msg": "107px between these sections, -25% against the median 143px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-stat-strip",
+    "msg": "stat strip x1",
+    "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x1: \"144 / 34 ms / 31%\"",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 111,
+   "layout": 4
+  }
+ },
+ "open": [
+  {
+   "check": "scroll-reveal",
+   "where": "section#architecture > div.wrap > div.panel.fill > div.dg \"Cameras Radars Weather Luminaires LumaRo\"",
+   "msg": "starts \"border-bottom-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on div.dg-node.dg-node--pill:nth-of-type(6)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "section#architecture > div.wrap > div.panel.fill > div.dg \"Cameras Radars Weather Luminaires LumaRo\""
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 19,
+ "at": "2026-12-15T17:58:12.843Z",
+ "openTold": true
+}

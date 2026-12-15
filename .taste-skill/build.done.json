@@ -1,0 +1,11 @@
+{
+ "page": "dist/index.html",
+ "dir": "E:\\project\\iit hackathon\\lumarod",
+ "kind": "software",
+ "start": "2026-12-15T17:13:48.841Z",
+ "by": "start.mjs",
+ "url": null,
+ "root": "dist",
+ "category": "road corridor intelligence platform",
+ "primary": "Open live console"
+}
