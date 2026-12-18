@@ -47,6 +47,7 @@ export function AppHeader({
       </div>
 
       <div className="lr-console-header__right">
+        {selectedCorridorId && <>
         <label htmlFor="corridor-switcher" className="sr-only">
           Active corridor
         </label>
@@ -64,6 +65,7 @@ export function AppHeader({
         </select>
 
         <StatusBadge tone="simulated" label="Simulated telemetry" title-data={SIMULATED_NOTICE} />
+        </>}
 
         <ButtonLink to="/" variant="secondary" size="sm">
           Product overview

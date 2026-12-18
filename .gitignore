@@ -68,3 +68,5 @@ test-results/
 # Taste skill local history
 .taste-skill/
 taste-skill/
+
+.coverage

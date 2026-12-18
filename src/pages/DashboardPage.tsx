@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AppShell } from '../components/layout/AppShell';
 import { CorridorMap } from '../components/map/CorridorMap';
 import { StatusBadge } from '../components/ui/Badge';
-import { Button } from '../components/ui/Button';
+import { Button, ButtonLink } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { DataTable, type TableColumn } from '../components/ui/Table';
 import {
@@ -376,6 +376,7 @@ export function DashboardPage({ moduleId }: DashboardPageProps) {
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+          <ButtonLink to="/app/live#report">Report Hazard</ButtonLink>
           <StatusBadge tone="nominal" label={`${activeCorridor.activeNodes}/${activeCorridor.totalNodes} nodes online`} />
           <StatusBadge tone="accent" label={`Safety index ${activeCorridor.safetyIndex}/100`} />
         </div>

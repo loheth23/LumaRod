@@ -1,0 +1,9 @@
+Flask>=3.1,<4
+flask-cors>=6,<7
+Flask-Limiter>=4,<5
+psycopg[binary]>=3.2,<4
+httpx>=0.28,<1
+Pillow>=11.3,<14
+python-dotenv>=1,<2
+pytest>=8,<10
+gunicorn>=23; sys_platform != "win32"

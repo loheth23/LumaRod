@@ -6,7 +6,7 @@ import type {
   SignalJunction,
 } from '../types/lumarod';
 
-export const SIMULATED_NOTICE = 'Simulated corridor telemetry — no external backend connected';
+export const SIMULATED_NOTICE = 'Corridor telemetry is simulated. Live hazards uses citizen reports.';
 
 export const CORRIDOR_PROFILES: CorridorProfile[] = [
   {

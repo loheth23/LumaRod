@@ -2,10 +2,14 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { DashboardPage } from './pages/DashboardPage';
 import { LandingPage } from './pages/LandingPage';
 
+import { lazy, Suspense } from 'react';
+const LivePage = lazy(() => import('./live/LivePage'));
+
 export function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/app/live" element={<Suspense fallback="Loading map…"><LivePage /></Suspense>} />
         <Route path="/" element={<LandingPage />} />
         <Route path="/app" element={<DashboardPage moduleId="overview" />} />
         <Route path="/app/corridor" element={<DashboardPage moduleId="corridor" />} />

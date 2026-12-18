@@ -1,0 +1,35 @@
+.lr-live { overflow-wrap:anywhere; line-height:1.5 }
+.lr-live-grid { display:grid; grid-template-columns:minmax(0, 2fr) minmax(280px, 1fr); gap:24px; margin-top:20px; align-items:start }
+.lr-live .lr-fields { display:grid; gap:14px; min-width:0; grid-template-columns:minmax(0,1fr) }
+.lr-live [hidden] { display:none }
+.lr-live aside, .lr-live article { padding:18px; border:1px solid var(--lr-border); border-radius:16px; background:var(--p-surface) }
+.lr-live .lr-tools { display:flex; flex-wrap:wrap; align-items:center; gap:10px }
+.lr-live h1 { margin-right:auto }
+.lr-live :is(input,select,textarea,button) { font:inherit; font-size:14px; color:inherit; background:var(--lr-surface-elevated); border:1px solid var(--lr-border-strong); border-radius:10px; padding:10px; max-width:100%; min-width:0 }
+.lr-live label :is(input,select,textarea) { display:block; width:100%; margin-top:5px }
+.lr-live button { cursor:pointer; font-weight:600 }
+.lr-live button:hover { border-color:#ff488b }
+.lr-live .lr-primary { background:#ff488b; color:#0d060b }
+.lr-live img:not(.leaflet-tile) { max-width:100%; max-height:320px; object-fit:contain }
+.lr-live .leaflet-container { height:clamp(340px,52vh,650px); border-radius:16px; isolation:isolate }
+.lr-live .lr-drop { border:1px dashed var(--lr-border-strong); padding:10px; border-radius:10px }
+@media(max-width:1000px){ .lr-live-grid { grid-template-columns:minmax(0,1fr) } }
+.lr-live-grid > section { grid-column:1/-1 }
+
+.lr-live #report { scroll-margin-top:90px }
+.lr-live .lr-pin::before { content:""; display:block; width:26px; height:26px; background:#ff488b; border:3px solid white; border-radius:50% 50% 50% 0; transform:rotate(-45deg); box-shadow:0 2px 8px #0006 }
+.lr-live button:disabled { opacity:.65; cursor:not-allowed }
+.lr-live [role=alert]:empty { display:none }
+@media(max-width:1000px){ .lr-live button { min-height:44px } }
+.lr-live :is(button, input, select, textarea):focus-visible,
+.lr-live #report:focus-visible {
+  outline: 2px solid #ff488b;
+  outline-offset: 3px;
+}
+.lr-live :is(input, select, textarea, button) { scroll-margin-block: 96px 24px }
+.lr-live [role=alert]:not(:empty) { border-left: 3px solid #ff488b; padding-left: 10px }
+.lr-live .lr-drop:focus-within { border-color: #ff488b }
+@media (max-width: 1000px) {
+  .lr-live :is(input, select, textarea) { font-size: 16px }
+  .lr-live .leaflet-container { height: clamp(260px, 48svh, 480px) }
+}

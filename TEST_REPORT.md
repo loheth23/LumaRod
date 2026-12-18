@@ -1,0 +1,7 @@
+# P0 verification
+- Baseline tsc -p tsconfig.app.json --noEmit and Vite write:false build passed. Updated npm.cmd run build passed.
+- From backend, ..\.venv\Scripts\python -m pytest -q passed 16 tests and skipped one opt-in hosted test. Initial JPEG failure fixed by treating missing Pillow animation flags as false. Real Pillow JPEG/PNG/WebP decoding and metadata removal, validation, mock role checks, invalid token, Storage rollback path, health, dashboard and map query checks. Database, Auth and Storage mocked in this suite.
+- node tests/schema.mjs passed on local in-memory PostgreSQL via experimental PGlite PostGIS with stub Supabase schemas. Migration, point coordinate order, viewport, uniqueness, latitude constraint, bucket privacy flag and client role restrictions checked.
+- node tests/live.mjs passed in installed Chrome with fixture API and Auth responses. Navigation, nine real OSM tiles, map click, login form, required title, photo preview, multipart submission, marker and 390px viewport width passed. No physical phone or camera test.
+- pip check passed. npm install reported zero vulnerabilities. git diff --check passed with Windows line-ending warnings.
+- No hosted project configured. Registration, password recovery, private Storage, signed URLs, persistence across restarts and actual authority data remain unverified. No production migration or deployment. Follow API_SETUP.md and DEMO_GUIDE.md. P1 analysis and status changes are pending.

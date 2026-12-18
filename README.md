@@ -1,11 +1,14 @@
-# 🌙 LumaRoad Intelligence
+# LumaRoad Intelligence
 
-### AI-Powered Night-Time Road Visibility, Flood Monitoring & Geospatial Vulnerability Intelligence Platform
+**P0 development build** · Road Safety Hackathon 2027
 
-# 🌙 LumaRoad Intelligence
+Open **Live hazards** at /app/live for the Chennai map, citizen reporting, private photo evidence and authority totals. The original console modules use simulated telemetry. Treat the project vision below as planned scope. Hosted persistence is awaiting verification. Computer vision, weather, routing and authority status changes are pending. Reports may be incomplete or unverified and cannot establish that a road is safe.
 
-### AI-Powered Night-Time Road Visibility, Flood Monitoring & Geospatial Vulnerability Intelligence Platform
+[Windows and Supabase setup](API_SETUP.md) · [Flask API and schema](backend/README.md) · [Tests](TEST_REPORT.md) · [Progress](PROGRESS.md) · [Deployment](DEPLOYMENT.md) · [Demo](DEMO_GUIDE.md)
 
+React Leaflet renders OpenStreetMap contributors’ tiles. Flask verifies Supabase sessions, queries PostGIS by viewport and stores sanitized Pillow images in private Supabase Storage. Public responses omit account identifiers. Filtering applies to the most recent 100 reports in view.
+
+## Project vision
 ![Road Safety](https://img.shields.io/badge/Project-Road%20Safety-1F6FEB?style=for-the-badge)
 ![AI](https://img.shields.io/badge/Domain-AI%20%7C%20Computer%20Vision-0A7B65?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/Platform-Web%20Application-555555?style=for-the-badge)

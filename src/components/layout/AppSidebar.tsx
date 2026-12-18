@@ -19,6 +19,7 @@ interface SidebarItem {
 }
 
 const CONSOLE_NAV_ITEMS: SidebarItem[] = [
+  { to: '/app/live', label: 'Live hazards', icon: MapIcon },
   { to: '/app', label: 'Command overview', icon: Activity, end: true },
   { to: '/app/corridor', label: 'Corridor twin', icon: MapIcon },
   { to: '/app/hazards', label: 'Hazard vision', icon: AlertTriangle },
