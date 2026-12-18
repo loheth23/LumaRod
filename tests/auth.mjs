@@ -10,10 +10,13 @@ await server.listen()
 const browser = await chromium.launch({channel:'chrome'})
 try {
   const page = await browser.newPage()
+  await page.route('https://fonts.googleapis.com/**',route=>route.abort())
+  page.setDefaultNavigationTimeout(30000)
   page.setDefaultTimeout(7000)
   const base = server.resolvedUrls.local[0]
   const user = {id:'citizen',email:'fixture@example.org',email_confirmed_at:new Date().toISOString()}
   const calls = []
+  await page.route('**/api/**',route=>route.abort())
   await page.route('https://fixture.supabase.co/**',async route=>{
     const request = route.request()
     const url = new URL(request.url())

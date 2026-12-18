@@ -121,11 +121,25 @@ def hazards():
         abort(400)
     if not -180 <= w < e <= 180 or not -90 <= s < n <= 90:
         abort(400)
+    params = [w, s, e, n]
+    conditions = []
+    for column in ("category", "severity", "verification_status", "resolution_status"):
+        value = request.args.get(column)
+        if value:
+            conditions.append(f"and {column}=%s")
+            params.append(value)
+    days = request.args.get("days")
+    if days:
+        if days not in ("1", "7", "30"):
+            abort(400)
+        conditions.append("and created_at >= now() - %s * interval '1 day'")
+        params.append(int(days))
     with database() as db:
         rows = db.execute(f"""select {FIELDS} from hazard_reports
             where verification_status!='rejected'
             and geospatial_point OPERATOR(extensions.&&) extensions.st_makeenvelope(%s,%s,%s,%s,4326)
-            order by created_at desc,id limit 100 offset %s""", (w,s,e,n,offset())).fetchall()
+            {' '.join(conditions)}
+            order by created_at desc,id limit 100 offset %s""", (*params, offset())).fetchall()
         return ok(rows)
 
 
@@ -160,3 +174,106 @@ def dashboard():
         reports = db.execute(f"select {FIELDS} from hazard_reports order by created_at desc,id limit 100 offset %s",
                              (offset(),)).fetchall()
         return ok(dict(counts=counts, reports=reports))
+
+
+def require_authority(db, uid):
+    if profile(db, uid)["role"] != "authority":
+        abort(403)
+
+
+@api.get("/dashboard/overview")
+def overview():
+    user()
+    with database() as db:
+        # A single snapshot for counts, distributions, area cells and recent reports.
+        return ok(db.execute(f"""
+            with visible as (
+                select * from hazard_reports where verification_status!='rejected'
+            ), daily as (
+                select (created_at at time zone 'Asia/Kolkata')::date as "day", count(*) total
+                from visible group by 1 order by 1 desc limit 30
+            ), areas as (
+                select floor(latitude*100)::int y, floor(longitude*100)::int x,
+                    count(*) total, count(*) filter(where resolution_status='open') unresolved,
+                    count(*) filter(where category in ('lighting','crossing','streetlight')) lighting,
+                    count(*) filter(where category in ('flood','waterlogging')) flooding
+                from visible group by 1,2 order by unresolved desc,total desc,y,x limit 50
+            )
+            select count(*) total,
+                count(*) filter(where verification_status='pending') pending,
+                count(*) filter(where verification_status='verified') verified,
+                count(*) filter(where resolution_status='resolved') resolved,
+                (select json_agg(daily order by "day" desc) from daily) daily,
+                (select json_agg(areas order by unresolved desc,total desc,y,x) from areas) areas,
+                (select json_object_agg(category,n) from
+                    (select category,count(*) n from visible group by category) c) categories,
+                (select json_agg(r order by created_at desc) from
+                    (select {FIELDS} from visible hazard_reports order by created_at desc,id limit 5) r) recent
+            from visible""").fetchone())
+
+
+@api.get("/reports/feed/<kind>")
+def feed(kind):
+    uid = user()
+    filters = {
+        "lighting": "category in ('lighting','streetlight','crossing')",
+        "flood": "category in ('waterlogging','flood')",
+        "dispatch": "resolution_status='open'",
+        "hazards": "exists(select 1 from hazard_images where report_id=hazard_reports.id)",
+        "area": "floor(latitude*100)=%s and floor(longitude*100)=%s",
+    }
+    if kind not in filters:
+        abort(404)
+    params = []
+    with database() as db:
+        condition = filters[kind]
+        if kind == "dispatch":
+            require_authority(db, uid)
+        if kind == "hazards" and profile(db, uid)["role"] != "authority":
+            condition += " and reporter_id=%s"
+            params.append(uid)
+        if kind == "area":
+            params = [request.args.get(key, type=int) for key in ("y", "x")]
+            if None in params or any(abs(n) > 18000 for n in params):
+                abort(400)
+        return ok(db.execute(f"""select {FIELDS} from hazard_reports
+            where verification_status!='rejected' and {condition}
+            order by created_at desc,id limit 100 offset %s""", (*params, offset())).fetchall())
+
+
+@api.get("/audit")
+def audit():
+    uid = user()
+    with database() as db:
+        require_authority(db, uid)
+        return ok(db.execute("""select id,action_type,target_entity,target_id,created_at,inspection_note
+            from audit_logs order by created_at desc,id limit 100 offset %s""", (offset(),)).fetchall())
+
+
+@api.post("/reports/<uuid:rid>/review")
+def review(rid):
+    uid = user()
+    action = request.form.get("action")
+    note = request.form.get("note", "").strip()
+    if (action not in ("verify", "reject", "resolve", "inspect") or len(note) > 1000
+            or "\x00" in note or (action == "inspect" and not note)):
+        abort(400)
+    with database() as db:
+        require_authority(db, uid)
+        row = db.execute("""select verification_status,resolution_status from hazard_reports
+            where id=%s for update""", (rid,)).fetchone()
+        if not row:
+            abort(404)
+        status = row["verification_status"]
+        if (row["resolution_status"] != "open" or status == "rejected"
+                or (action in ("verify", "reject") and status != "pending")
+                or (action == "resolve" and status != "verified")):
+            abort(409)
+        if action == "resolve":
+            db.execute("update hazard_reports set resolution_status='resolved' where id=%s", (rid,))
+        elif action != "inspect":
+            db.execute("update hazard_reports set verification_status=%s where id=%s",
+                       ("verified" if action == "verify" else "rejected", rid))
+        db.execute("""insert into audit_logs(actor_id,action_type,target_entity,target_id,inspection_note)
+            values (%s,%s,'hazard_reports',%s,%s)""", (uid, action, rid, note or None))
+    return ok({"action": action})

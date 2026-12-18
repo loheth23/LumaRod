@@ -1,6 +1,9 @@
-# Two-minute development demo
-Requires [configured development services](API_SETUP.md), a citizen session and a second browser profile signed in as an authority.
-- 0–30 s. Open /app/live, pan in Chennai, choose a road point. Explain that other console modules simulate telemetry.
-- 30–75 s. Enter a clearly labeled demonstration hazard in the disposable project. Choose a non-identifying road photo, preview and submit.
-- 75–100 s. Inspect the marker and pending status, refresh, locate the record in My reports and view the private photo.
-- 100–120 s. Refresh the authority session and inspect totals and the new entry. Verification and resolution controls are pending P1. Do not infer road safety from missing reports.
+# Local workflow check
+
+Use a disposable development project configured via [API_SETUP.md](API_SETUP.md). Keep production records untouched.
+
+1. Sign in as a citizen. Open Command overview, note the current counts and select Report Hazard.
+2. Choose a point on the map or grant a single GPS fix, correct the pin, attach a non-identifying road photo and preview the report. Submit once.
+3. Inspect the map marker, reload My reports and request the private image. Compare the relevant category and pending totals with the earlier counts.
+4. In a second authorized session, open Dispatch ops. Record an inspection note, verify the report and confirm both events in Audit reports. Resolve only the development record.
+5. Reload My reports in the first session and check the status. Confirm that a different citizen cannot read the image, perform a review or see private audit history.

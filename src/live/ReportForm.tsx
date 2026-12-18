@@ -1,3 +1,4 @@
+import { Camera, ImagePlus } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { api, categories, message, type Point, type Report } from './api'
 
@@ -17,8 +18,10 @@ export function ReportForm({token,point,saved}:{token?:string,point:Point|null,s
   function choose(file?: File) {
     setNote('')
     if(!file) return setPhoto(undefined)
-    if(file.size>10485760 || !['image/jpeg','image/webp','image/png'].includes(file.type))
+    if(!file.size || file.size>10485760 || !['image/jpeg','image/webp','image/png'].includes(file.type)){
+      setPhoto(undefined)
       return setNote('Choose a JPEG, PNG or WebP up to 10 MB.')
+    }
     setPhoto(file)
   }
   return <form className="lr-fields" onSubmit={async e=>{
@@ -50,10 +53,10 @@ export function ReportForm({token,point,saved}:{token?:string,point:Point|null,s
   }}>
     <div className="lr-fields" hidden={!!draft}>
       <label className="lr-drop" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();choose(e.dataTransfer.files[0])}}>
-        {photo ? 'Replace photo' : 'Upload photo from gallery'}
+        <ImagePlus/>{photo ? 'Replace photo' : 'Upload photo from gallery'}
         <input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>{if(e.target.files?.[0]) choose(e.target.files[0]);e.target.value=''}}/>
       </label>
-      <label>Take photo with camera<input type="file" capture="environment" accept="image/*" onChange={e=>{if(e.target.files?.[0]) choose(e.target.files[0]);e.target.value=''}}/></label>
+      <label className="lr-drop"><Camera/>Take photo with camera<input type="file" capture="environment" accept="image/*" onChange={e=>{if(e.target.files?.[0]) choose(e.target.files[0]);e.target.value=''}}/></label>
       {photo && <button type="button" onClick={()=>choose()}>Remove photo</button>}
       <small>JPEG, PNG or WebP up to 10 MB</small>
       <span role="alert">{!draft && note}</span>
@@ -68,11 +71,11 @@ export function ReportForm({token,point,saved}:{token?:string,point:Point|null,s
     {draft && <div><h3>{String(draft.get('title'))}</h3>
       <p>{categories[String(draft.get('category')) as keyof typeof categories]} · {String(draft.get('severity'))}</p>
       <p>{String(draft.get('description'))}</p>
-      <p>{point?.join(', ')}</p>
+      <p>Confirm location {point?.join(', ')}</p>
       <button type="button" disabled={busy} onClick={()=>setDraft(undefined)}>Edit</button>
     </div>}
     {draft && url && <img alt="Photo preview" src={url} onError={()=>{setDraft(undefined);choose();setNote('Cannot read this photo.')}}/>}
-    {draft && !token && <p>Cloud submission requires a configured account. Sign in below to submit.</p>}
+
     <button className="lr-primary" disabled={busy || (!!draft && !token)}>{busy?'Submitting…':draft?'Submit report':'Preview report'}</button>
     <span role="status">{draft && note}</span>
   </form>

@@ -52,6 +52,7 @@ def create_app():
         status = exc.code if isinstance(exc, HTTPException) else 503
         message = {400: "Check the report fields and coordinates.", 401: "Sign in again.",
                    403: "Access denied.", 404: "Record unavailable.", 413: "Upload too large.",
+                   409: "Report status changed. Refresh and retry.",
                    415: "Select a valid JPEG, PNG or WebP photo.", 429: "Please retry later."}
         event = dict(route=request.endpoint, status=status, error=type(exc).__name__)
         if isinstance(exc, psycopg.Error):

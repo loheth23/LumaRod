@@ -10,6 +10,8 @@ await server.listen()
 const browser = await chromium.launch({channel:'chrome'})
 try {
   const page = await browser.newPage({viewport:{width:390,height:844},geolocation:{latitude:13.05,longitude:80.24,accuracy:12},permissions:['geolocation']})
+  await page.route('https://fonts.googleapis.com/**',route=>route.abort())
+  page.setDefaultNavigationTimeout(30000)
   page.setDefaultTimeout(7000)
   page.on('pageerror',e=>console.error(e.message))
   await page.route('**/api/**',r=>r.abort())

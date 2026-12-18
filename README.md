@@ -1,14 +1,34 @@
 # LumaRoad Intelligence
 
-**P0 development build** · Road Safety Hackathon 2027
+Road Safety Hackathon 2027 ? Community road reporting for pedestrians and two-wheeler riders.
 
-Open **Live hazards** at /app/live for the Chennai map, citizen reporting, private photo evidence and authority totals. The original console modules use simulated telemetry. Treat the project vision below as planned scope. Hosted persistence is awaiting verification. Computer vision, weather, routing and authority status changes are pending. Reports may be incomplete or unverified and cannot establish that a road is safe.
+Sign in and open **Report Hazard** to choose a location, preview evidence and send a report. Use **My reports** for private history. A report may be unverified. An empty map cannot establish road safety.
 
-[Windows and Supabase setup](API_SETUP.md) · [Flask API and schema](backend/README.md) · [Tests](TEST_REPORT.md) · [Progress](PROGRESS.md) · [Deployment](DEPLOYMENT.md) · [Demo](DEMO_GUIDE.md)
+## Local setup
 
-React Leaflet renders OpenStreetMap contributors’ tiles. Flask verifies Supabase sessions, queries PostGIS by viewport and stores sanitized Pillow images in private Supabase Storage. Public responses omit account identifiers. Filtering applies to the most recent 100 reports in view.
+See [Windows setup](API_SETUP.md), [test report](TEST_REPORT.md), [workflow](DEMO_GUIDE.md), [progress](PROGRESS.md) and [deployment](DEPLOYMENT.md). Use a disposable Supabase project for development. Install dependencies with npm.cmd ci and a Python virtual environment using backend/requirements.txt.
 
-## Project vision
+From the project root, run these in separate PowerShell terminals.
+
+~~~powershell
+python -m flask --app backend/wsgi:app run --port 5000
+~~~
+
+~~~powershell
+npm.cmd run dev -- --port 5173 --strictPort
+~~~
+
+Frontend .env requires VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY and VITE_API_BASE_URL. Backend backend/.env requires SUPABASE_URL, SUPABASE_SECRET_KEY, DATABASE_URL, SUPABASE_STORAGE_BUCKET and ALLOWED_ORIGINS. Keep secrets server-side.
+
+## Architecture
+
+The React Router session gate verifies the Supabase user before mounting the workspace. React Leaflet loads OpenStreetMap tiles. Flask queries PostGIS by viewport and stores sanitized photos in private Supabase Storage. The public map exposes report text and coordinates. Private evidence requires reporter ownership or a database authority role.
+
+The overview uses GET /api/dashboard/overview. Grouped feeds use /api/reports/feed/lighting, /flood, /hazards, /area and /dispatch under the same prefix. My reports uses /api/reports/my. GET /api/audit and POST /api/reports/{id}/review require an authority. Lists use zero-based page numbers with up to 100 results. Hazard areas show up to 50 cells of 0.01 degrees ranked by open reports. These cells are approximate geographic groups. Daily activity covers the latest 30 days with submissions in Asia/Kolkata.
+
+For a fresh database review 001 then 002 in backend/migrations. For an existing P0 deployment review only 002_inspection_notes.sql before releasing the updated backend. It adds a nullable private note column to audit_logs. Keep email confirmation enabled and configure /auth/callback and /reset-password on the frontend origin. Keep Vercel rewrites enabled.
+
+## Project vision (future scope, separate from current functionality)
 ![Road Safety](https://img.shields.io/badge/Project-Road%20Safety-1F6FEB?style=for-the-badge)
 ![AI](https://img.shields.io/badge/Domain-AI%20%7C%20Computer%20Vision-0A7B65?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/Platform-Web%20Application-555555?style=for-the-badge)
