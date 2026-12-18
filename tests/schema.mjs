@@ -24,6 +24,18 @@ try {
   assert.equal((await db.query('select id from hazard_reports where geospatial_point && st_makeenvelope(80,13,81,14,4326)')).rows.length,1)
   assert.equal((await db.query('select id from hazard_reports where geospatial_point && st_makeenvelope(13,80,14,81,4326)')).rows.length,0)
   assert.equal((await db.query('select public from storage.buckets')).rows[0].public,false)
+  await db.exec('set search_path=public')
+  const hazards = `select id,title,description,latitude,longitude,category,severity,
+    verification_status,resolution_status,observed_at,created_at,
+    exists(select 1 from hazard_images i where i.report_id=hazard_reports.id) as has_image
+    from hazard_reports where verification_status!='rejected'
+    and geospatial_point OPERATOR(extensions.&&) extensions.st_makeenvelope($1,$2,$3,$4,4326)
+    order by created_at desc,id limit 100 offset $5`
+  const bbox = [80.19,13.04,80.35,13.12]
+  const result = await db.query(hazards,[...bbox,0])
+  assert.equal(result.rows.length,1)
+  assert.equal(result.rows[0].has_image,false)
+  assert.equal((await db.query(hazards,[...bbox,100])).rows.length,0)
   await db.exec('set role authenticated')
   await assert.rejects(db.exec("update profiles set role='authority'"),{code:'42501'})
   await db.exec('set role anon')

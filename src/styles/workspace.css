@@ -470,6 +470,12 @@
   transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 
+button.lr-sidebar__link {
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+}
+
 .lr-sidebar__link:hover {
   color: var(--p-ink);
   background: color-mix(in oklab, var(--p-ink) 5%, transparent);

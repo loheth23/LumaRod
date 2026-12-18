@@ -2,7 +2,10 @@
 import { createServer } from 'vite'
 import assert from 'node:assert/strict'
 
-const server = await createServer({envFile:false,optimizeDeps:{include:["leaflet"]},server:{host:'127.0.0.1',port:5198}})
+const server = await createServer({envFile:false,define:{
+    'import.meta.env.VITE_SUPABASE_URL':JSON.stringify('https://fixture.supabase.co'),
+    'import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY':JSON.stringify('fixture')
+  },optimizeDeps:{include:["leaflet"]},server:{host:'127.0.0.1',port:5198}})
 await server.listen()
 const browser = await chromium.launch({channel:'chrome'})
 try {
@@ -10,9 +13,16 @@ try {
   page.setDefaultTimeout(7000)
   page.on('pageerror',e=>console.error(e.message))
   await page.route('**/api/**',r=>r.abort())
-  await page.goto(server.resolvedUrls.local[0]+'app',{waitUntil:'domcontentloaded'})
-  await page.getByText('Report Hazard',{exact:true}).click()
-  await page.getByText('Local preview only.',{exact:false}).waitFor()
+  const user={id:'citizen',email_confirmed_at:new Date().toISOString(),email:'fixture@example.org'}
+  await page.route('https://fixture.supabase.co/**',route=>route.fulfill({json:route.request().url().endsWith('/user')?user:{
+    access_token:'fixture',refresh_token:'fixture',expires_in:3600,token_type:'bearer',user
+  }}))
+  await page.goto(server.resolvedUrls.local[0]+'app/live',{waitUntil:'domcontentloaded'})
+  await page.getByLabel('Email').fill(user.email)
+  await page.getByLabel('Password',{exact:true}).fill('fixture123')
+  await page.getByRole('button',{name:'Sign in'}).click()
+  await page.waitForURL('**/app')
+  await page.goto(server.resolvedUrls.local[0]+'app/live',{waitUntil:'domcontentloaded'})
   await page.getByRole('button',{name:'Report Hazard'}).click()
   const gps=page.getByText('Use My Current Location')
   await gps.click()
@@ -51,7 +61,7 @@ try {
   await page.getByLabel('Title').fill('Test')
   await page.getByLabel('Description').fill('Test road')
   await page.getByText('Preview report').click()
-  assert.ok(await page.getByText('Submit report').isDisabled())
+  assert.ok(await page.getByText('Submit report').isEnabled())
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   console.log('Local mobile reporting passed')
 } finally {

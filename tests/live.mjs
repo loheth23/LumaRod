@@ -15,8 +15,8 @@ try {
   page.on('pageerror',e=>console.error(e.message))
   let failUpload=true
   const rows=[]
-  const user={id:'citizen',email:'fixture@example.org',app_metadata:{},user_metadata:{}}
-  await page.route('https://fixture.supabase.co/**',route=>route.fulfill({json:{
+  const user={id:'citizen',email_confirmed_at:new Date().toISOString(),email:'fixture@example.org',app_metadata:{},user_metadata:{}}
+  await page.route('https://fixture.supabase.co/**',route=>route.fulfill({json:route.request().url().endsWith('/user')?user:{
     access_token:'fixture',refresh_token:'fixture',expires_in:3600,token_type:'bearer',user
   }}))
   await page.route('**/fixture/**',async route=>{
@@ -38,13 +38,13 @@ try {
     return route.fulfill({json:{success:true,data}})
   })
   await page.goto(server.resolvedUrls.local[0]+'app',{waitUntil:'domcontentloaded'})
+  await page.getByLabel('Email').fill(user.email)
+  await page.getByLabel('Password',{exact:true}).fill('fixture123')
+  await page.getByRole('button',{name:'Sign in'}).click()
   await page.getByText('Live hazards',{exact:true}).first().click()
   await page.getByText('No matching reports in view.').waitFor()
   const map=page.locator('.leaflet-container')
   await map.click()
-  await page.getByLabel('Email').fill(user.email)
-  await page.getByLabel('Password',{exact:true}).fill('fixture123')
-  await page.getByRole('button',{name:'Sign in'}).click()
   await page.getByText('Preview report').click()
   assert.equal(await page.locator('input[name=title]').evaluate(el=>el.validity.valueMissing),true)
   await page.getByLabel('Title').fill('Test lamp')

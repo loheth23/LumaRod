@@ -9,7 +9,8 @@ from psycopg.rows import dict_row
 
 
 def database():
-    return psycopg.connect(current_app.config["DATABASE_URL"], row_factory=dict_row,
+    url = current_app.config["DATABASE_URL"].removeprefix("DATABASE_URL=")
+    return psycopg.connect(url, row_factory=dict_row,
                            connect_timeout=6, prepare_threshold=None, sslmode="require")
 
 

@@ -3,9 +3,10 @@ import { useEffect, useRef, useState } from 'react'
 import { CircleMarker, Marker, MapContainer, Popup, TileLayer, useMapEvents } from 'react-leaflet'
 import type { Session } from '@supabase/supabase-js'
 import { AppShell } from '../components/layout/AppShell'
+import { useOutletContext } from 'react-router-dom'
 import { Account } from './Account'
 import { ReportForm } from './ReportForm'
-import { api, auth, categories, message, type Point, type Report } from './api'
+import { api, categories, message, type Point, type Report } from './api'
 import 'leaflet/dist/leaflet.css'
 import './live.css'
 
@@ -80,8 +81,7 @@ const filters = {
 }
 
 export default function LivePage(){
-  const [session,setSession] = useState<Session|null|undefined>(auth?undefined:null)
-  const [recovery,setRecovery] = useState(false)
+  const {session} = useOutletContext<{session:Session}>()
   const [point,select] = useState<Point|null>(null)
   const [bbox,bounds] = useState('')
   const [version,refresh] = useState(0)
@@ -124,15 +124,7 @@ export default function LivePage(){
     panel?.scrollIntoView({block:'start'})
   }
   useEffect(()=>{if(location.hash==='#report')report()},[])
-  const token = session?.access_token
-  useEffect(()=>{
-    const sub = auth?.onAuthStateChange((event,s)=>{
-      if(event==='PASSWORD_RECOVERY') setRecovery(true)
-      if(event==='SIGNED_OUT') { setSaved(undefined); manual(null) }
-      setSession(s)
-    })
-    return ()=>sub?.data.subscription.unsubscribe()
-  },[])
+  const token = session.access_token
   useEffect(()=>{
     if(!bbox)return
     let active=true
@@ -183,8 +175,6 @@ export default function LivePage(){
         </div>
         <aside id="report" tabIndex={-1} className="lr-fields">
           <h2>Report a hazard</h2>
-          {!auth ? <p>Local preview only. Cloud submission requires Flask and Supabase configuration and sign-in.</p>
-            : !token || recovery ? <p>Preview locally. Sign in below to submit.</p> : null}
           <button onClick={findLocation}>Use My Current Location</button>
           <button onClick={showMap}>Select on map</button>
           <div aria-live="polite">
@@ -193,12 +183,10 @@ export default function LivePage(){
             <div>Latitude {point?.[0].toFixed(6) ?? '—'} · Longitude {point?.[1].toFixed(6) ?? '—'}</div>
             GPS accuracy {accuracy!==undefined?'±'+Math.ceil(accuracy)+' m':point?'unavailable (manual)':'—'}
           </div>
-          <ReportForm token={recovery?undefined:token} point={point} saved={r=>{
+          <ReportForm token={token} point={point} saved={r=>{
                 setSaved(r);setFilter({});setDays(0);refresh(v=>v+1);locate([r.latitude,r.longitude])
               }}/>
-          {session===undefined?'Checking session…':<>
-            <h2>Account</h2><Account key={session?.user.id} token={token} recovery={recovery} done={()=>setRecovery(false)}/>
-          </>}
+          <h2>Account</h2><Account token={token}/>
         </aside>
         {token && <Records key={session?.user.id} token={token} version={version} select={locate}/>}
       </div>

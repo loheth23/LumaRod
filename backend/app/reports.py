@@ -124,7 +124,7 @@ def hazards():
     with database() as db:
         rows = db.execute(f"""select {FIELDS} from hazard_reports
             where verification_status!='rejected'
-            and geospatial_point && st_makeenvelope(%s,%s,%s,%s,4326)
+            and geospatial_point OPERATOR(extensions.&&) extensions.st_makeenvelope(%s,%s,%s,%s,4326)
             order by created_at desc,id limit 100 offset %s""", (w,s,e,n,offset())).fetchall()
         return ok(rows)
 

@@ -1,11 +1,13 @@
+import json
 from io import BytesIO
 from unittest.mock import MagicMock
 from uuid import uuid4
 
+import psycopg
 import pytest
 from PIL import Image
 
-from app import create_app, reports
+from app import create_app, reports, services
 
 
 @pytest.fixture
@@ -52,6 +54,40 @@ def test_map(client):
     client.db.execute.return_value.fetchall.return_value = []
     assert client.get("/api/map/hazards?bbox=79,12,81,14").json["data"] == []
     assert "reporter_id" not in client.db.execute.call_args.args[0]
+    sql, params = client.db.execute.call_args.args
+    assert "OPERATOR(extensions.&&) extensions.st_makeenvelope" in sql
+    assert sql.count("%s") == 5
+    assert params == (79, 12, 81, 14, 0)
+
+
+@pytest.mark.parametrize("prefix", ["", "DATABASE_URL="])
+def test_database_uri(monkeypatch, prefix):
+    uri = "postgresql://example.invalid/postgres"
+    monkeypatch.setenv("DATABASE_URL", prefix + uri)
+    connect = MagicMock()
+    monkeypatch.setattr(services.psycopg, "connect", connect)
+    with create_app().app_context():
+        services.database()
+    assert connect.call_args.args == (uri,)
+    assert connect.call_args.kwargs["sslmode"] == "require"
+
+
+@pytest.mark.parametrize("error,state,label", [
+    (psycopg.errors.UndefinedFunction("private"), "42883", "UndefinedFunction"),
+    (psycopg.ProgrammingError("invalid connection option private"), None,
+     "Invalid database connection option"),
+    (psycopg.OperationalError("password authentication failed for private"), None,
+     "Database authentication failed"),
+])
+def test_database_error_privacy(client, caplog, error, state, label):
+    client.db.execute.side_effect = error
+    response = client.get("/api/map/hazards?bbox=80.19,13.04,80.35,13.12")
+    assert response.status_code == 503
+    assert response.json == {"success": False, "error": {
+        "code": "HTTP_503", "message": "Service unavailable. Please retry."}}
+    assert "private" not in caplog.text
+    event = json.loads(caplog.messages[-1])
+    assert event["sqlstate"] == state and event["diagnostic"] == label
 
 
 @pytest.mark.parametrize("fmt", ["JPEG","PNG","WEBP"])

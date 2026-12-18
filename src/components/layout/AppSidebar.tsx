@@ -1,4 +1,6 @@
 import { NavLink } from 'react-router-dom';
+import { useState } from 'react';
+import { auth } from '../../live/api';
 import {
   Activity,
   AlertTriangle,
@@ -6,6 +8,7 @@ import {
   FileBarChart2,
   GitFork,
   Lightbulb,
+  LogOut,
   Map as MapIcon,
 } from 'lucide-react';
 import type { ComponentType } from 'react';
@@ -36,6 +39,7 @@ interface AppSidebarProps {
 }
 
 export function AppSidebar({ collapsed, mobileOpen, onCloseMobile }: AppSidebarProps) {
+  const [error, setError] = useState(false);
   return (
     <>
       <div
@@ -67,6 +71,14 @@ export function AppSidebar({ collapsed, mobileOpen, onCloseMobile }: AppSidebarP
               </NavLink>
             );
           })}
+          <button className="lr-sidebar__link" aria-label="Sign out" title="Sign out"
+            onClick={async () => {
+              try { setError(!!(await auth!.signOut({scope:'local'})).error) }
+              catch { setError(true) }
+            }}>
+            <LogOut size={18}/>{!collapsed && 'Sign out'}
+          </button>
+          {error && <span role="alert">Sign out failed. Retry.</span>}
         </div>
 
         {!collapsed && (
